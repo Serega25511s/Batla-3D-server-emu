@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Batla.Server</RootNamespace>
+    <BatlaManagedDirectory Condition="'$(BatlaManagedDirectory)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Batla\Batla_Data\Managed</BatlaManagedDirectory>
+    <BatlaPluginsDirectory Condition="'$(BatlaPluginsDirectory)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Batla\Batla_Data\Plugins</BatlaPluginsDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(BatlaManagedDirectory)\Assembly-CSharp.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(BatlaManagedDirectory)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(BatlaManagedDirectory)\UnityEngine.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <BatlaIncludeSteamNatives Condition="'$(BatlaIncludeSteamNatives)' == '' AND '$(RuntimeIdentifier)' != '' AND !$(RuntimeIdentifier.StartsWith('win'))">false</BatlaIncludeSteamNatives>
+    <BatlaIncludeSteamNatives Condition="'$(BatlaIncludeSteamNatives)' == ''">true</BatlaIncludeSteamNatives>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(BatlaIncludeSteamNatives)' == 'true'">
+    <None Include="$(BatlaPluginsDirectory)\CSteamworks.dll"
+          Condition="Exists('$(BatlaPluginsDirectory)\CSteamworks.dll')"
+          Link="CSteamworks.dll"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Include="$(BatlaPluginsDirectory)\steam_api.dll"
+          Condition="Exists('$(BatlaPluginsDirectory)\steam_api.dll')"
+          Link="steam_api.dll"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.10" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.4" />
+    <None Include="Maps\**\*.unity3d"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Data\shop-catalog.json" />
+    <EmbeddedResource Include="Data\weapon-configurations.json" />
+  </ItemGroup>
+</Project>

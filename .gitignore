@@ -1,0 +1,15 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+artifacts/
+logs/
+*.db
+*.db-shm
+*.db-wal
+
+*.dll
+*.exe
+*.pdb

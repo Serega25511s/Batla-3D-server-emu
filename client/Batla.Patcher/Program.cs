@@ -1,0 +1,1 @@
+return BatlaPatcher.Run(args);
