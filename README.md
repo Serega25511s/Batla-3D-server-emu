@@ -1,6 +1,7 @@
 # Batla 3D — server emulator and client patcher
 
-*Batla 3D* is a Unity 4.6.9f1 arena shooter that shipped on Steam in 2015. Its
+[*Batla 3D*](https://store.steampowered.com/app/338180/) is a Unity 4.6.9f1 arena
+shooter that shipped on Steam in 2015 as AppID `338180`. Its
 official servers are gone, and the client cannot start a match without one. This
 repository is a from-scratch reimplementation of what the client expects: an HTTP
 API for accounts, shop, rooms and match results, and a UDP game server for
@@ -11,12 +12,17 @@ Nothing here was decompiled from the server side, because no server binary ever
 leaked. Every packet layout was recovered from the client and is written down,
 with its evidence, in [`server/docs/protocol.md`](server/docs/protocol.md).
 
-> **This is the old stack.** It targets the 2015 Steam build and it shows: the
-> architecture, the protocol and the tooling all date from that client. A newer
-> server, written against the current Unity 6 client, is far ahead of this one in
-> every respect and is the sensible choice for new work. This repository exists
-> for people who want to run the *original* game, and for anyone curious how the
-> 2015 protocol actually works.
+> **This is the old stack, and it is archived.** It targets the 2015 Steam build
+> and it shows: the architecture, the protocol and the tooling all date from that
+> client. A newer server, written against the current Unity 6 client, is far ahead
+> of this one in every respect and is the sensible choice for new work. This
+> repository exists for people who want to run the *original* game, and for
+> anyone curious how the 2015 protocol actually works.
+>
+> **It will not be updated.** No further commits, no fixes, no answers to issues
+> or pull requests — it is published as-is, at the state it was in, and left
+> there. Fork it and do as you like: the MIT licence asks nothing of you but the
+> copyright notice.
 
 ```
 server/
@@ -41,7 +47,11 @@ dotnet --version
 ### The game itself
 
 No game files are included, and none may be redistributed. You need your own
-installed copy. The default location is:
+installed copy from Steam:
+
+<https://store.steampowered.com/app/338180/>
+
+The default install location is:
 
 ```
 C:\Program Files (x86)\Steam\steamapps\common\Batla
@@ -292,6 +302,13 @@ the log says:
 ```
 Steam GameServer ticket validation initialized for AppID 480
 ```
+
+**That `480` is not a mistake, and changing it to `338180` breaks every login.**
+480 is Steam's SpaceWar test app. The 2015 client asks Steam for its session
+ticket under that id, not under the game's own, and a ticket is only valid for
+the app it was issued for — so the server has to check against the same 480 the
+client used. Set `Authentication.SteamAppId` to the game's real id and every
+player is refused, with nothing in the log to say why.
 
 ## Configuration reference
 
